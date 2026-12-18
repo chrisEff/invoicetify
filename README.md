@@ -37,6 +37,8 @@ yarn make       # build distributables (Squirrel installer on Windows, zip on ma
 
 Build output is written to `out/`.
 
+After running `yarn start` or `yarn package`, run `yarn test:preload` to smoke-test the generated preload in a sandboxed renderer. Pass a preload path as an argument to test a different bundle, including one inside `app.asar`.
+
 ## Contributing & releases
 
 Releases are fully automated with [semantic-release](https://github.com/semantic-release/semantic-release), which derives version numbers and the [CHANGELOG](CHANGELOG.md) from commit messages. Please use [Conventional Commits](https://www.conventionalcommits.org/) (`feat: …`, `fix: …`, `refactor: …`, etc.).

@@ -17,6 +17,7 @@
 		"package": "electron-forge package",
 		"make": "electron-forge make",
 		"publish-app": "electron-forge publish",
+		"test:preload": "electron tests/preload-smoke.cjs",
 		"lint": "echo \"No linting configured\""
 	},
 	"dependencies": {
