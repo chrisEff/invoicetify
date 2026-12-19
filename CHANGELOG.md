@@ -1,3 +1,9 @@
+# [1.0.0-alpha.7](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.6...v1.0.0-alpha.7) (2026-12-19)
+
+### Bug Fixes
+
+* restore sandboxed preload on Electron 45 ([8e14f6e](https://github.com/chrisEff/invoicetify/commit/8e14f6e56ce4f18b4480d297d2bc9d21ca85e9e7))
+
 # [1.0.0-alpha.6](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.5...v1.0.0-alpha.6) (2026-01-23)
 
 
