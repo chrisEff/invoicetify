@@ -14,7 +14,7 @@ export default {
 		[
 			'@semantic-release/exec',
 			{
-				publishCmd: 'yarn make && yarn publish-app',
+				publishCmd: 'pnpm make && pnpm publish-app',
 			},
 		],
 	],

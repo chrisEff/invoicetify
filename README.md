@@ -26,20 +26,20 @@ On macOS or Linux, you can build the app yourself (see below).
 
 ## Development
 
-Prerequisites: the [Node.js](https://nodejs.org/) version in `.nvmrc` and Yarn Classic 1.22.22. Install Yarn Classic with `npm install --global yarn@1.22.22` if it is not already available.
+Prerequisites: the [Node.js](https://nodejs.org/) version in `.nvmrc` and [pnpm](https://pnpm.io/installation). The pnpm version is pinned in the `packageManager` field of `package.json`; pnpm switches to it automatically.
 
 ```sh
-yarn install --frozen-lockfile    # install dependencies
-yarn start      # run the app in development mode
-yarn package    # package the app for the current platform
-yarn make       # build distributables (Squirrel installer on Windows, zip on macOS, deb/rpm on Linux)
-yarn lint       # lint JavaScript and TypeScript
-yarn typecheck  # check TypeScript without emitting files
+pnpm install --frozen-lockfile    # install dependencies
+pnpm start      # run the app in development mode
+pnpm package    # package the app for the current platform
+pnpm make       # build distributables (Squirrel installer on Windows, zip on macOS, deb/rpm on Linux)
+pnpm lint       # lint JavaScript and TypeScript
+pnpm typecheck  # check TypeScript without emitting files
 ```
 
 Build output is written to `out/`.
 
-After running `yarn start`, run `yarn test:preload` to smoke-test the generated preload in a sandboxed renderer. To test a packaged app, pass its preload path inside `app.asar` as an argument.
+After running `pnpm start`, run `pnpm test:preload` to smoke-test the generated preload in a sandboxed renderer. To test a packaged app, pass its preload path inside `app.asar` as an argument.
 
 ## Contributing & releases
 

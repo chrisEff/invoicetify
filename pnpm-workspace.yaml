@@ -1,0 +1,7 @@
+# Electron Forge does not support pnpm's default isolated (symlinked) node_modules layout.
+nodeLinker: hoisted
+
+# Dependencies allowed to run install scripts. pnpm fails the install on any unlisted one.
+allowBuilds:
+  # Copies the host-arch 7-Zip binary into place, needed by @electron-forge/maker-squirrel.
+  electron-winstaller: true
