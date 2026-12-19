@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const path = require('node:path')
 const { app, BrowserWindow, ipcMain } = require('electron')
 
-const preload = path.resolve(process.argv[2] || '.webpack/renderer/main_window/preload.js')
+const preload = path.resolve(process.argv[2] || '.webpack/renderer/main_window/preload.cjs')
 app.setPath('userData', path.resolve('.webpack/preload-smoke-user-data'))
 
 app.whenReady().then(async () => {

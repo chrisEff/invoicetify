@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
 import { Image, View } from '@react-pdf/renderer'
-// eslint-disable-next-line import/no-unresolved
 import { Style } from '@react-pdf/types/style'
 
 export const Header = () => {

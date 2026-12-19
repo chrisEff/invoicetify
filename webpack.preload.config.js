@@ -1,5 +1,7 @@
 import { createRequire } from 'node:module'
+
 import webpack from 'webpack'
+
 import rendererConfig from './webpack.renderer.config.js'
 
 const require = createRequire(import.meta.url)

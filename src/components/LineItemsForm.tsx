@@ -23,19 +23,25 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 	const vatRef = useRef<HTMLInputElement>(null)
 
 	const addLineItem = () => {
+		const titleInput = titleRef.current
+		const quantityInput = quantityRef.current
+		const unitPriceInput = unitPriceRef.current
+		const vatInput = vatRef.current
+		if (!titleInput || !quantityInput || !unitPriceInput || !vatInput) return
+
 		const newItem = {
-			title: titleRef.current.value,
-			quantity: parseFloat(quantityRef.current.value),
-			unitPrice: parseFloat(unitPriceRef.current.value),
-			vat: parseFloat(vatRef.current.value),
+			title: titleInput.value,
+			quantity: parseFloat(quantityInput.value),
+			unitPrice: parseFloat(unitPriceInput.value),
+			vat: parseFloat(vatInput.value),
 		}
 
 		setLineItems((existing: Array<LineItem>) => [...existing, newItem])
 
-		titleRef.current.value = ''
-		quantityRef.current.value = ''
-		unitPriceRef.current.value = ''
-		vatRef.current.value = ''
+		titleInput.value = ''
+		quantityInput.value = ''
+		unitPriceInput.value = ''
+		vatInput.value = ''
 		onInputChange()
 	}
 
@@ -44,11 +50,19 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 	}
 
 	const onInputChange = () => {
-		if (titleRef.current.value !== '' && quantityRef.current.value !== '' && unitPriceRef.current.value !== '') {
-			setDataComplete(true)
-		} else {
-			setDataComplete(false)
-		}
+		const titleInput = titleRef.current
+		const quantityInput = quantityRef.current
+		const unitPriceInput = unitPriceRef.current
+		setDataComplete(
+			Boolean(
+				titleInput &&
+					quantityInput &&
+					unitPriceInput &&
+					titleInput.value !== '' &&
+					quantityInput.value !== '' &&
+					unitPriceInput.value !== '',
+			),
+		)
 	}
 
 	const fillDummyData = () => {

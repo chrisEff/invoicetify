@@ -12,7 +12,7 @@ interface ContentProps {
 }
 
 export const ContentSettings = ({ settings, setSettings }: ContentProps) => {
-	const footerRef = useRef(null)
+	const footerRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null)
 
 	const { translations: i18n } = useTranslations()
 
@@ -48,9 +48,11 @@ export const ContentSettings = ({ settings, setSettings }: ContentProps) => {
 		setSettings(existing => ({ ...existing, closingText: e.target.value }))
 
 	const addFooterSection = () => {
-		if (footerRef.current.value) {
-			setSettings(existing => ({ ...existing, footer: [...existing.footer, footerRef.current.value] }))
-			footerRef.current.value = ''
+		const footerInput = footerRef.current
+		const section = footerInput?.value
+		if (section) {
+			setSettings(existing => ({ ...existing, footer: [...existing.footer, section] }))
+			footerInput.value = ''
 		}
 	}
 	const moveFooterSection = (from: number, to: number) => {

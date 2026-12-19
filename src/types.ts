@@ -1,7 +1,7 @@
 export type Salutation = 'dearMr' | 'dearMs' | 'dearSirOrMadam'
 
 export interface Recipient {
-	salutation: Salutation
+	salutation: Salutation | null
 	firstName: string
 	lastName: string
 	street: string

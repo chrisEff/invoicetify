@@ -1,7 +1,6 @@
 import React from 'react'
 
 import { Text, View } from '@react-pdf/renderer'
-// eslint-disable-next-line import/no-unresolved
 import { Style } from '@react-pdf/types/style'
 
 import type { Settings } from '../../types'

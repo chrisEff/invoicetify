@@ -7,7 +7,7 @@ interface ThemeContextInterface {
 	setDarkMode: (darkMode: boolean) => void
 }
 
-const ThemeContext = createContext<ThemeContextInterface>(undefined)
+const ThemeContext = createContext<ThemeContextInterface | undefined>(undefined)
 
 export const useTheme = () => {
 	const context = useContext(ThemeContext)

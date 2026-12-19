@@ -1,7 +1,6 @@
 import React from 'react'
 
 import { Document, Font, Page, Text, View } from '@react-pdf/renderer'
-// eslint-disable-next-line import/no-unresolved
 import { Style } from '@react-pdf/types/style'
 
 import { useTranslations } from '../../context/TranslationsContext'

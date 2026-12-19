@@ -1,9 +1,8 @@
 import pluginJs from '@eslint/js'
-import importPlugin from 'eslint-plugin-import'
-import pluginReact from 'eslint-plugin-react'
+import eslintReact from '@eslint-react/eslint-plugin'
+import { importX } from 'eslint-plugin-import-x'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import globals from 'globals'
-// eslint-disable-next-line import/no-unresolved
 import tseslint from 'typescript-eslint'
 
 /** @type {import('eslint').Linter.Config[]} */
@@ -12,15 +11,28 @@ export default [
 	{ languageOptions: { globals: { ...globals.browser, ...globals.node } } },
 	pluginJs.configs.recommended,
 	...tseslint.configs.recommended,
-	pluginReact.configs.flat.recommended,
-	importPlugin.flatConfigs.recommended,
+	{
+		files: ['**/*.{js,mjs,cjs}'],
+		rules: { '@typescript-eslint/no-require-imports': 'off' },
+	},
+	eslintReact.configs['recommended-typescript'],
+	importX.flatConfigs.recommended,
+	{
+		files: ['src/main.js'],
+		languageOptions: {
+			globals: {
+				MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: 'readonly',
+				MAIN_WINDOW_WEBPACK_ENTRY: 'readonly',
+			},
+		},
+	},
 	{ ignores: ['.webpack/'] },
 	{
 		plugins: {
 			'simple-import-sort': simpleImportSort,
 		},
 		rules: {
-			'import/no-duplicates': 'error',
+			'import-x/no-duplicates': 'error',
 			'simple-import-sort/imports': [
 				'error',
 				{
@@ -35,7 +47,7 @@ export default [
 						['^@?\\w'],
 						// Absolute imports and other imports such as Vue-style `@/foo`.
 						// Anything not matched in another group.
-						['^'],
+						['^(?!\\.)'],
 						// Relative imports.
 						// Anything that starts with a dot.
 						['^\\.'],
@@ -47,9 +59,9 @@ export default [
 	},
 	{
 		settings: {
-			'import/resolver': {
+			'import-x/resolver': {
 				node: {
-					extensions: ['.js', '.jsx', '.ts', '.tsx'],
+					extensions: ['.js', '.jsx', '.ts', '.tsx', '.d.ts'],
 				},
 			},
 		},

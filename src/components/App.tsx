@@ -27,7 +27,7 @@ export const App = () => {
 	const [tab, setTab] = useState<string>('recipient')
 	const [showPdfButton, setShowPdfButton] = useState<boolean>(true)
 	const [showSettings, setShowSettings] = useState<boolean>(false)
-	const [settings, _setSettings] = useState<Settings>(null)
+	const [settings, _setSettings] = useState<Settings | null>(null)
 
 	const [recipient, setRecipient] = useLocalStorage<Recipient>('recipient', {
 		salutation: null,
@@ -56,7 +56,12 @@ export const App = () => {
 	}
 
 	const setSettings = (cb: ((existing: Settings) => Settings) | Settings) => {
-		_setSettings(cb)
+		_setSettings(existing => {
+			if (typeof cb === 'function') {
+				return existing === null ? existing : cb(existing)
+			}
+			return cb
+		})
 		setShowPdfButton(false)
 	}
 
@@ -109,7 +114,7 @@ export const App = () => {
 
 	return (
 		<>
-			{showSettings && <SettingsForm {...{ settings, setSettings, setShowSettings }} />}
+			{showSettings && settings && <SettingsForm {...{ settings, setSettings, setShowSettings }} />}
 			<Box sx={{ position: 'fixed', top: '10px', right: '10px' }}>
 				{devMode && (
 					<Tooltip title="Auto-fill with dummy data">

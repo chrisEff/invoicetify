@@ -9,7 +9,7 @@ interface TranslationsContextInterface {
 	translations: typeof translationsDE | typeof translationsEN
 }
 
-const TranslationsContext = createContext<TranslationsContextInterface>(undefined)
+const TranslationsContext = createContext<TranslationsContextInterface | undefined>(undefined)
 
 export const useTranslations = () => {
 	const context = useContext(TranslationsContext)

@@ -8,6 +8,8 @@ on:
 jobs:
   publish-windows:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - name: Fail if branch is not alpha
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/alpha'
@@ -15,12 +17,19 @@ jobs:
           echo "Since app is in early development, we're only releasing on alpha branch until further notice."
           exit 1
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
+      - name: Install Yarn Classic
+        run: npm install --global yarn@1.22.22
       - name: install dependencies
         shell: bash
-        run: yarn --network-timeout 300000
+        run: yarn install --frozen-lockfile --network-timeout 300000
+      - name: lint and type-check
+        shell: bash
+        run: yarn lint && yarn typecheck
       - name: semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

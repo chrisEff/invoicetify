@@ -26,18 +26,20 @@ On macOS or Linux, you can build the app yourself (see below).
 
 ## Development
 
-Prerequisites: [Node.js](https://nodejs.org/) 22 and [Yarn](https://yarnpkg.com/).
+Prerequisites: the [Node.js](https://nodejs.org/) version in `.nvmrc` and Yarn Classic 1.22.22. Install Yarn Classic with `npm install --global yarn@1.22.22` if it is not already available.
 
 ```sh
-yarn install    # install dependencies
+yarn install --frozen-lockfile    # install dependencies
 yarn start      # run the app in development mode
 yarn package    # package the app for the current platform
 yarn make       # build distributables (Squirrel installer on Windows, zip on macOS, deb/rpm on Linux)
+yarn lint       # lint JavaScript and TypeScript
+yarn typecheck  # check TypeScript without emitting files
 ```
 
 Build output is written to `out/`.
 
-After running `yarn start` or `yarn package`, run `yarn test:preload` to smoke-test the generated preload in a sandboxed renderer. Pass a preload path as an argument to test a different bundle, including one inside `app.asar`.
+After running `yarn start`, run `yarn test:preload` to smoke-test the generated preload in a sandboxed renderer. To test a packaged app, pass its preload path inside `app.asar` as an argument.
 
 ## Contributing & releases
 

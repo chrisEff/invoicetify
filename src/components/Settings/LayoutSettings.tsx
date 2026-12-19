@@ -3,6 +3,7 @@ import '../../fonts/fonts.css'
 import React, { ChangeEvent } from 'react'
 
 import { FormControl, FormLabel, InputLabel, MenuItem, Select, TextField } from '@mui/material'
+import type { SelectChangeEvent } from '@mui/material/Select'
 
 import { useTranslations } from '../../context/TranslationsContext'
 import type { FontFamily, Settings } from '../../types'
@@ -15,7 +16,7 @@ interface LayoutProps {
 export const LayoutSettings = ({ settings, setSettings }: LayoutProps) => {
 	const { translations: i18n } = useTranslations()
 
-	const updateFontFamily = (e: ChangeEvent<HTMLInputElement>) =>
+	const updateFontFamily = (e: SelectChangeEvent<FontFamily>) =>
 		setSettings(existing => ({ ...existing, fontFamily: e.target.value as FontFamily }))
 	const updateFontSize = (e: ChangeEvent<HTMLInputElement>) =>
 		setSettings(existing => ({ ...existing, fontSize: parseInt(e.target.value) }))
@@ -33,8 +34,10 @@ export const LayoutSettings = ({ settings, setSettings }: LayoutProps) => {
 		<>
 			<FormControl>
 				{/* Yes, we need the label twice here, otherwise it will look broken. (Possible bug in MUI?) */}
-				<InputLabel>{i18n.settings.fontFamily}</InputLabel>
+				<InputLabel id="font-family-label">{i18n.settings.fontFamily}</InputLabel>
 				<Select
+					labelId="font-family-label"
+					id="font-family"
 					label={i18n.settings.fontFamily}
 					variant={'outlined'}
 					value={settings.fontFamily}
