@@ -6,6 +6,7 @@ import { Box, Button, Fab, Table, TableBody, TableCell, TableHead, TableRow, Tex
 import { useTranslations } from '../context/TranslationsContext'
 import { getRandomItems } from '../demoData/items'
 import type { LineItem } from '../types'
+import { formatCents, getLineItemCents } from '../util/money'
 
 interface LineItemsFormProps {
 	lineItems: Array<LineItem>
@@ -107,7 +108,7 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 									<TableCell>{item.quantity}</TableCell>
 									<TableCell>{item.unitPrice.toFixed(2)}</TableCell>
 									<TableCell>{item.vat ?? '-'}</TableCell>
-									<TableCell>{(item.quantity * item.unitPrice).toFixed(2)}</TableCell>
+									<TableCell>{formatCents(getLineItemCents(item))}</TableCell>
 									<TableCell>
 										<Fab onClick={() => removeLineItem(index)} size="small">
 											<RemoveCircle />

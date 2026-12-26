@@ -5,6 +5,7 @@ import { Style } from '@react-pdf/types/style'
 
 import { useTranslations } from '../../context/TranslationsContext'
 import type { LineItem } from '../../types'
+import { formatCents, getLineItemCents, roundHalfAwayFromZero } from '../../util/money'
 import { getTaxAmount } from '../../util/tax'
 
 interface TableProps {
@@ -50,9 +51,8 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 		},
 	}
 
-	const total = lineItems //
-		.reduce((total, item) => total + item.quantity * item.unitPrice, 0)
-		.toFixed(2)
+	// Amounts are in whole cents. The total adds up the rounded line amounts, so it matches the printed lines.
+	const totalCents = lineItems.reduce((total, item) => total + getLineItemCents(item), 0)
 
 	const vatClasses = lineItems //
 		.map(item => item.vat)
@@ -61,12 +61,12 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 
 	const vatLines = vatClasses //
 		.map(vatClass => {
+			const grossCents = lineItems //
+				.filter(item => item.vat === vatClass)
+				.reduce((total, item) => total + getLineItemCents(item), 0)
 			return {
 				percent: vatClass,
-				amount: lineItems
-					.filter(item => item.vat === vatClass)
-					.reduce((total, item) => total + getTaxAmount(item.quantity * item.unitPrice, item.vat), 0)
-					.toFixed(2),
+				amountCents: roundHalfAwayFromZero(getTaxAmount(grossCents, vatClass)),
 			}
 		})
 
@@ -110,7 +110,7 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 								<Text>{item.unitPrice.toFixed(2)} €</Text>
 							</View>
 							<View style={styles.amount}>
-								<Text>{(item.quantity * item.unitPrice).toFixed(2)} €</Text>
+								<Text>{formatCents(getLineItemCents(item))} €</Text>
 							</View>
 						</>
 					)}
@@ -129,7 +129,7 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 							<Text>{i18n.lineItems.total}:</Text>
 						</View>
 						<View style={styles.amount}>
-							<Text>{total} €</Text>
+							<Text>{formatCents(totalCents)} €</Text>
 						</View>
 					</View>
 					{vatLines.map((vatLine, index) => (
@@ -141,7 +141,7 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 								<Text>inkl. {vatLine.percent}% Mwst.:</Text>
 							</View>
 							<View style={styles.amount}>
-								<Text>{vatLine.amount} €</Text>
+								<Text>{formatCents(vatLine.amountCents)} €</Text>
 							</View>
 						</View>
 					))}
