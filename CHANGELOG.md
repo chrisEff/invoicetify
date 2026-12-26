@@ -1,3 +1,9 @@
+# [1.0.0-alpha.8](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.7...v1.0.0-alpha.8) (2026-12-26)
+
+### Bug Fixes
+
+* round line amounts to cents so totals add up ([0a229b1](https://github.com/chrisEff/invoicetify/commit/0a229b1c9aa474487c897d18d7e08feeea2fcfdb))
+
 # [1.0.0-alpha.7](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.6...v1.0.0-alpha.7) (2026-12-19)
 
 ### Bug Fixes
