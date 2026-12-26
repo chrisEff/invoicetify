@@ -4,7 +4,7 @@ import type { LineItem } from '../types'
  * Rounds to the nearest integer, halves away from zero (commercial rounding).
  *
  * The value is cut to 15 significant digits first. That removes the error binary floating point adds to decimal
- * amounts: 1.5 * 16.99 * 100 is 2548.4999999999995, which Math.round alone would round down to 2548.
+ * amounts: 2.5 * 18.99 * 100 is 4747.499999999999, which Math.round alone would round down to 4747.
  */
 export const roundHalfAwayFromZero = (value: number): number => {
 	const cleaned = Number(value.toPrecision(15))

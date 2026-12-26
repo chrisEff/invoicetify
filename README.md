@@ -35,6 +35,7 @@ pnpm package    # package the app for the current platform
 pnpm make       # build distributables (Squirrel installer on Windows, zip on macOS, deb/rpm on Linux)
 pnpm lint       # lint JavaScript and TypeScript
 pnpm typecheck  # check TypeScript without emitting files
+pnpm test       # run unit tests
 ```
 
 Build output is written to `out/`.

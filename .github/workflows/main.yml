@@ -30,6 +30,9 @@ jobs:
       - name: lint and type-check
         shell: bash
         run: pnpm lint && pnpm typecheck
+      - name: run unit tests
+        shell: bash
+        run: pnpm test
       - name: semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
