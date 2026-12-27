@@ -162,9 +162,11 @@ export const Pdf = ({ recipient, details, lineItems, settings }: PdfProps) => {
 
 				<View style={styles.details}>
 					<View>
-						<Text>
-							{i18n.details.date}: {new Date(details.date).toLocaleDateString(settings.language)}
-						</Text>
+						{details.date && (
+							<Text>
+								{i18n.details.date}: {new Date(details.date).toLocaleDateString(settings.language)}
+							</Text>
+						)}
 						<Text>
 							{i18n.details.customerNo}: {details.customerNo}
 						</Text>
