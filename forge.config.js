@@ -94,6 +94,7 @@ module.exports = {
 					name: 'invoicetify',
 				},
 				prerelease: true,
+				// The release workflow publishes the draft once all builds have been uploaded
 				draft: true,
 			},
 		},
