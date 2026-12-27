@@ -4,6 +4,17 @@ const { FuseV1Options, FuseVersion } = require('@electron/fuses')
 module.exports = {
 	packagerConfig: {
 		asar: true,
+		// Ad-hoc signature ("-" = no certificate, no Apple developer account). It doesn't make
+		// the app trusted, but without it the macOS app bundle has an invalid signature,
+		// because packaging modifies the pre-signed Electron app.
+		osxSign: {
+			identity: '-',
+			identityValidation: false,
+			// The hardened runtime is only needed for notarization. With an ad-hoc signature
+			// it makes the app crash on launch: library validation refuses to load the
+			// Electron framework, because ad-hoc signatures have no Team ID.
+			optionsForFile: () => ({ hardenedRuntime: false }),
+		},
 	},
 	rebuildConfig: {},
 	makers: [

@@ -10,12 +10,8 @@ export default {
 		'@semantic-release/release-notes-generator',
 		'@semantic-release/changelog',
 		['@semantic-release/npm', { npmPublish: false }],
+		// Pushes the release commit and tag. The apps are built and published to GitHub by
+		// the publish-* jobs in .github/workflows/main.yml, from that tag.
 		'@semantic-release/git',
-		[
-			'@semantic-release/exec',
-			{
-				publishCmd: 'pnpm make && pnpm publish-app',
-			},
-		],
 	],
 }

@@ -6,10 +6,14 @@ on:
       - alpha
 
 jobs:
-  publish-windows:
-    runs-on: windows-latest
+  # Checks the code, then lets semantic-release bump the version, update the changelog and
+  # push the release commit and tag. Building and publishing the apps happens in the jobs below.
+  release:
+    runs-on: ubuntu-latest
     permissions:
       contents: write
+    outputs:
+      tag: ${{ steps.semantic-release.outputs.tag }}
     steps:
       - name: Fail if branch is not alpha
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/alpha'
@@ -25,16 +29,69 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: install dependencies
-        shell: bash
         run: pnpm install --frozen-lockfile
       - name: lint and type-check
-        shell: bash
         run: pnpm lint && pnpm typecheck
       - name: run unit tests
-        shell: bash
         run: pnpm test
       - name: semantic-release
+        id: semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          before=$(git rev-parse HEAD)
+          pnpm exec semantic-release
+          # On a release, @semantic-release/git commits the version bump and tags that commit.
+          # If HEAD did not move, nothing was released and the build jobs are skipped.
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then
+            echo "tag=$(git describe --tags --exact-match HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+  # The build jobs run one after the other, not in parallel: the first one creates the draft
+  # GitHub release for the tag, the second uploads to it. Started at the same time, both
+  # could create a draft.
+  publish-windows:
+    needs: release
+    if: needs.release.outputs.tag != ''
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The release commit, so package.json has the version that was just released
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: install dependencies
+        shell: bash
+        run: pnpm install --frozen-lockfile
+      - name: build and publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
-        run: pnpm exec semantic-release
+        # electron-forge publish runs make itself
+        run: pnpm publish-app
+
+  publish-macos:
+    needs: [release, publish-windows]
+    # macos-latest runs on Apple Silicon, so this builds an arm64 app. The app is not code-signed.
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: build and publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm publish-app

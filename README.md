@@ -20,9 +20,25 @@ Built with Electron, React, MUI and `@react-pdf/renderer`. Mostly created as a h
 
 Prebuilt installers are published as prereleases on the [GitHub Releases page](https://github.com/chrisEff/invoicetify/releases).
 
-Currently only Windows builds are published. The installer is not code-signed, so Windows SmartScreen may show a warning on first launch.
+Builds are published for Windows and for macOS on Apple Silicon (M1 or newer). Linux users can build the app themselves (see below). Neither build is code-signed by a registered developer, so both operating systems warn you on first launch.
 
-On macOS or Linux, you can build the app yourself (see below).
+### Windows
+
+Run the `invoicetify-… Setup.exe` installer. If Windows SmartScreen shows "Windows protected your PC", click **More info**, then **Run anyway**.
+
+### macOS
+
+1. Download the `invoicetify-darwin-arm64-….zip` file, unzip it, and move `invoicetify.app` to your Applications folder.
+2. Open the app. macOS blocks it, because the app is not signed with an Apple developer certificate (that costs a yearly fee, which this hobby project doesn't pay). Click **Done** (not "Move to Trash").
+3. Open **System Settings → Privacy & Security**, scroll down to the message about invoicetify, and click **Open Anyway**. Confirm with your password. After that, the app opens normally.
+
+If macOS instead says **"invoicetify is damaged and can't be opened"**, the app is not actually damaged: macOS marks every app downloaded from the internet, and refuses unsigned ones. Remove that mark in Terminal, then open the app again:
+
+```sh
+xattr -cr /Applications/invoicetify.app
+```
+
+You have to repeat this after every update.
 
 ## Development
 
@@ -46,7 +62,7 @@ After running `pnpm start`, run `pnpm test:preload` to smoke-test the generated 
 
 Releases are fully automated with [semantic-release](https://github.com/semantic-release/semantic-release), which derives version numbers and the [CHANGELOG](CHANGELOG.md) from commit messages. Please use [Conventional Commits](https://www.conventionalcommits.org/) (`feat: …`, `fix: …`, `refactor: …`, etc.).
 
-While the app is in early development, releases are only made from the `alpha` branch: pushing to `alpha` triggers the release workflow, which builds the app and publishes a draft prerelease on GitHub.
+While the app is in early development, releases are only made from the `alpha` branch: pushing to `alpha` triggers the release workflow. It builds the Windows and macOS apps and publishes them in a draft prerelease on GitHub.
 
 ## Known limitations
 
