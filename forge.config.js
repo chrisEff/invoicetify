@@ -1,6 +1,8 @@
 const { FusesPlugin } = require('@electron-forge/plugin-fuses')
 const { FuseV1Options, FuseVersion } = require('@electron/fuses')
 
+const isSquirrelUpdateFile = artifact => /\.nupkg$|[/\\]RELEASES$/.test(artifact)
+
 module.exports = {
 	packagerConfig: {
 		asar: true,
@@ -17,6 +19,16 @@ module.exports = {
 		},
 	},
 	rebuildConfig: {},
+	hooks: {
+		// Leave Squirrel.Windows' update files (the .nupkg package and RELEASES) out of the
+		// published release: they are only used for auto-updates, which the app doesn't have.
+		// Users only need the Setup.exe. See docs/decision-no-update-files-in-releases.md
+		postMake: async (forgeConfig, makeResults) =>
+			makeResults.map(result => ({
+				...result,
+				artifacts: result.artifacts.filter(artifact => !isSquirrelUpdateFile(artifact)),
+			})),
+	},
 	makers: [
 		{
 			name: '@electron-forge/maker-squirrel',
