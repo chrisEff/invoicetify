@@ -1,0 +1,57 @@
+name: Retry release builds
+
+# GitHub's Apple Silicon (macOS arm64) runners are sometimes so busy that the publish-macos job
+# gets cancelled without ever starting. When a Release run fails like that, this workflow re-runs
+# its failed jobs, up to 3 attempts in total. After that, the run has to be re-run manually.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+
+jobs:
+  retry:
+    # Only for the first attempt of a run: the attempts this workflow starts are watched below,
+    # and a run re-run by hand doesn't start another round of retries.
+    if: >-
+      github.event.workflow_run.run_attempt == 1 &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      MAX_ATTEMPTS: 3
+      WAIT_MINUTES: 15
+    steps:
+      - name: re-run failed jobs
+        run: |
+          # Only retry the build and publish jobs. If the release job failed (lint, tests or
+          # semantic-release), a retry won't help, or could release twice.
+          release_job=$(gh run view "$RUN_ID" --json jobs --jq '.jobs[] | select(.name == "release") | .conclusion')
+          if [ "$release_job" != "success" ]; then
+            echo "The release job did not succeed ($release_job), so there is nothing to retry."
+            exit 0
+          fi
+
+          for attempt in $(seq 2 "$MAX_ATTEMPTS"); do
+            echo "Waiting $WAIT_MINUTES minutes before attempt $attempt of $MAX_ATTEMPTS..."
+            sleep $((WAIT_MINUTES * 60))
+
+            gh run rerun "$RUN_ID" --failed
+            # Wait until the new attempt shows up, so the watch below doesn't see the old one.
+            until [ "$(gh run view "$RUN_ID" --json attempt --jq .attempt)" -ge "$attempt" ]; do
+              sleep 10
+            done
+
+            if gh run watch "$RUN_ID" --interval 60 --exit-status > /dev/null; then
+              echo "Attempt $attempt succeeded."
+              exit 0
+            fi
+            echo "Attempt $attempt failed."
+          done
+
+          echo "::error::The release run still failed after $MAX_ATTEMPTS attempts. Re-run it manually: ${{ github.event.workflow_run.html_url }}"
+          exit 1

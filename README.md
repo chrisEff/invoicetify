@@ -62,7 +62,7 @@ After running `pnpm start`, run `pnpm test:preload` to smoke-test the generated 
 
 Releases are fully automated with [semantic-release](https://github.com/semantic-release/semantic-release), which derives version numbers and the [CHANGELOG](CHANGELOG.md) from commit messages. Please use [Conventional Commits](https://www.conventionalcommits.org/) (`feat: …`, `fix: …`, `refactor: …`, etc.).
 
-While the app is in early development, releases are only made from the `alpha` branch: pushing to `alpha` triggers the release workflow. It builds the Windows and macOS apps, uploads them to a draft prerelease on GitHub and publishes it once both builds have succeeded. If a build fails, the release stays a draft; re-run the failed job, and the release is published when it succeeds.
+While the app is in early development, releases are only made from the `alpha` branch: pushing to `alpha` triggers the release workflow. It builds the Windows and macOS apps, uploads them to a draft prerelease on GitHub and publishes it once both builds have succeeded. If a build fails, the release stays a draft. The "Retry release builds" workflow then re-runs the failed jobs automatically, up to 3 attempts in total, 15 minutes apart, because GitHub's Apple Silicon runners are sometimes too busy to pick up the macOS job. If all attempts fail, re-run the failed jobs manually; the release is published when they succeed.
 
 ## Known limitations
 
