@@ -1,3 +1,10 @@
+# [1.0.0-alpha.9](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.8...v1.0.0-alpha.9) (2026-12-27)
+
+### Bug Fixes
+
+* don't print "Invalid Date" when no date is set ([6b4660c](https://github.com/chrisEff/invoicetify/commit/6b4660cfe9ded5e05f62fb5cf402432274d1cbbc))
+* translate the VAT line on the invoice ([35c40be](https://github.com/chrisEff/invoicetify/commit/35c40bef9590a01837d45b524d3509648e7b8166))
+
 # [1.0.0-alpha.8](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.7...v1.0.0-alpha.8) (2026-12-26)
 
 ### Bug Fixes
