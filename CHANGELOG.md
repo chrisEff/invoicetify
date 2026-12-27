@@ -1,3 +1,9 @@
+# [1.0.0-alpha.10](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.9...v1.0.0-alpha.10) (2026-12-27)
+
+### Bug Fixes
+
+* update webpack to 5.114.4 to fix blank window in packaged app ([0123758](https://github.com/chrisEff/invoicetify/commit/01237582a1b1288a1ab597abf9666f899ba1622d))
+
 # [1.0.0-alpha.9](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.8...v1.0.0-alpha.9) (2026-12-27)
 
 ### Bug Fixes
