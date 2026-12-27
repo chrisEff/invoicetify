@@ -38,7 +38,8 @@
     "unitPrice": "Einzelpreis",
     "amount": "Betrag",
     "total": "Gesamtbetrag",
-    "vat": "Mwst."
+    "vat": "Mwst.",
+    "vatIncluded": "inkl. {percent}% Mwst."
   },
   "settings": {
     "header": "Einstellungen",

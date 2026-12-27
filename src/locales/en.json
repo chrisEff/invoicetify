@@ -38,7 +38,8 @@
     "unitPrice": "Unit Price",
     "amount": "Amount",
     "total": "Total",
-    "vat": "VAT"
+    "vat": "VAT",
+    "vatIncluded": "incl. {percent}% VAT"
   },
   "settings": {
     "header": "Settings",

@@ -138,7 +138,7 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 								<Text> </Text>
 							</View>
 							<View style={styles.unitPrice}>
-								<Text>inkl. {vatLine.percent}% Mwst.:</Text>
+								<Text>{i18n.lineItems.vatIncluded.replace('{percent}', String(vatLine.percent))}:</Text>
 							</View>
 							<View style={styles.amount}>
 								<Text>{formatCents(vatLine.amountCents)} €</Text>
