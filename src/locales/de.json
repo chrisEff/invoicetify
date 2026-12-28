@@ -39,7 +39,9 @@
     "amount": "Betrag",
     "total": "Gesamtbetrag",
     "vat": "Mwst.",
-    "vatIncluded": "inkl. {percent}% Mwst."
+    "vatIncluded": "inkl. {percent}% Mwst.",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten"
   },
   "settings": {
     "header": "Einstellungen",

@@ -39,7 +39,9 @@
     "amount": "Amount",
     "total": "Total",
     "vat": "VAT",
-    "vatIncluded": "incl. {percent}% VAT"
+    "vatIncluded": "incl. {percent}% VAT",
+    "moveUp": "Move Up",
+    "moveDown": "Move Down"
   },
   "settings": {
     "header": "Settings",

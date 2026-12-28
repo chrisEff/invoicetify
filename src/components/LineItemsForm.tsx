@@ -1,6 +1,12 @@
 import React, { FormEvent, useRef, useState } from 'react'
 
-import { AddCircle, AutoAwesome as AutoAwesomeIcon, RemoveCircle } from '@mui/icons-material'
+import {
+	AddCircle,
+	ArrowCircleDown,
+	ArrowCircleUp,
+	AutoAwesome as AutoAwesomeIcon,
+	RemoveCircle,
+} from '@mui/icons-material'
 import { Box, Button, Fab, Table, TableBody, TableCell, TableHead, TableRow, TextField, Tooltip } from '@mui/material'
 
 import { useTranslations } from '../context/TranslationsContext'
@@ -50,6 +56,16 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 
 	const removeLineItem = (index: number) => {
 		setLineItems((existing: Array<LineItem>) => existing.filter((item, i) => i !== index))
+	}
+
+	const moveLineItem = (from: number, to: number) => {
+		setLineItems((existing: Array<LineItem>) => {
+			if (to < 0 || to >= existing.length) return existing
+			const items = [...existing]
+			const [item] = items.splice(from, 1)
+			items.splice(to, 0, item)
+			return items
+		})
 	}
 
 	const onInputChange = () => {
@@ -113,9 +129,35 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 										<TableCell>{item.vat ?? '-'}</TableCell>
 										<TableCell>{formatCents(getLineItemCents(item))}</TableCell>
 										<TableCell>
-											<Fab onClick={() => removeLineItem(index)} size="small">
-												<RemoveCircle />
-											</Fab>
+											<Box sx={{ display: 'flex', gap: '5px' }}>
+												<Tooltip title={i18n.lineItems.moveUp}>
+													<span>
+														<Fab
+															onClick={() => moveLineItem(index, index - 1)}
+															size="small"
+															disabled={index === 0}
+															aria-label={i18n.lineItems.moveUp}
+														>
+															<ArrowCircleUp />
+														</Fab>
+													</span>
+												</Tooltip>
+												<Tooltip title={i18n.lineItems.moveDown}>
+													<span>
+														<Fab
+															onClick={() => moveLineItem(index, index + 1)}
+															size="small"
+															disabled={index === lineItems.length - 1}
+															aria-label={i18n.lineItems.moveDown}
+														>
+															<ArrowCircleDown />
+														</Fab>
+													</span>
+												</Tooltip>
+												<Fab onClick={() => removeLineItem(index)} size="small">
+													<RemoveCircle />
+												</Fab>
+											</Box>
 										</TableCell>
 									</TableRow>
 								))}
