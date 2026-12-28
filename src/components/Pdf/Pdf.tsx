@@ -20,7 +20,7 @@ import RobotoMonoRegular from '../../fonts/RobotoMono/RobotoMono-Regular.ttf'
 import RobotoSerifBold from '../../fonts/RobotoSerif/RobotoSerif-Bold.ttf'
 // @ts-expect-error font files are not recognized by typescript
 import RobotoSerifRegular from '../../fonts/RobotoSerif/RobotoSerif-Regular.ttf'
-import type { Details, LineItem, Recipient, Settings } from '../../types'
+import type { Details, HeaderImages, LineItem, Recipient, Settings } from '../../types'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { Table } from './Table'
@@ -31,9 +31,10 @@ interface PdfProps {
 	details: Details
 	lineItems: Array<LineItem>
 	settings: Settings
+	images: HeaderImages
 }
 
-export const Pdf = ({ recipient, details, lineItems, settings }: PdfProps) => {
+export const Pdf = ({ recipient, details, lineItems, settings, images }: PdfProps) => {
 	const { translations: i18n } = useTranslations()
 
 	Font.register({
@@ -141,7 +142,7 @@ export const Pdf = ({ recipient, details, lineItems, settings }: PdfProps) => {
 	return (
 		<Document>
 			<Page size="A4" style={styles.Page}>
-				<Header />
+				<Header images={images} />
 
 				<View style={styles.addresses}>
 					<View>

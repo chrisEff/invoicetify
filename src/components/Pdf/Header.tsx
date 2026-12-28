@@ -1,9 +1,15 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 
 import { Image, View } from '@react-pdf/renderer'
 import { Style } from '@react-pdf/types/style'
 
-export const Header = () => {
+import type { HeaderImages } from '../../types'
+
+interface HeaderProps {
+	images: HeaderImages
+}
+
+export const Header = ({ images: { left: leftImage, right: rightImage } }: HeaderProps) => {
 	const styles: { [key: string]: Style } = {
 		letterhead: {
 			display: 'flex',
@@ -22,18 +28,6 @@ export const Header = () => {
 			objectFit: 'scale-down',
 		},
 	}
-
-	const [leftImage, setLeftImage] = useState<string | null>(null)
-	const [rightImage, setRightImage] = useState<string | null>(null)
-
-	const loadImages = async () => {
-		setLeftImage(await window.electronAPI.getLeftImage())
-		setRightImage(await window.electronAPI.getRightImage())
-	}
-
-	useEffect(() => {
-		loadImages()
-	}, [])
 
 	return (
 		<View style={styles.letterhead}>

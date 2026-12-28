@@ -3,13 +3,13 @@ import React, { createContext, PropsWithChildren, useContext, useEffect, useStat
 import translationsDE from '../locales/de.json'
 import translationsEN from '../locales/en.json'
 
-interface TranslationsContextInterface {
+export interface TranslationsContextInterface {
 	language: string
 	setLanguage: (language: string) => void
 	translations: typeof translationsDE | typeof translationsEN
 }
 
-const TranslationsContext = createContext<TranslationsContextInterface | undefined>(undefined)
+export const TranslationsContext = createContext<TranslationsContextInterface | undefined>(undefined)
 
 export const useTranslations = () => {
 	const context = useContext(TranslationsContext)

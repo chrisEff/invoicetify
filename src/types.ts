@@ -47,3 +47,9 @@ export interface Settings {
 	closingText: string
 	footer: Array<string>
 }
+
+/** The letterhead images as base64-encoded PNG, or null if none was uploaded */
+export interface HeaderImages {
+	left: string | null
+	right: string | null
+}

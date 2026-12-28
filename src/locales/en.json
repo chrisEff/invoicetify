@@ -3,10 +3,12 @@
   "deliveryNote": "Delivery Note",
   "kindRegards": "Kind regards",
   "exportPdf": "export PDF",
+  "previewHidden": "No preview: the window is too narrow. Make it at least {width} pixels wide to show the preview.",
   "sections": {
     "recipient": "Recipient",
     "details": "Details",
-    "lineItems": "Line Items"
+    "lineItems": "Line Items",
+    "preview": "Preview"
   },
   "recipient": {
     "salutation": "Salutation",

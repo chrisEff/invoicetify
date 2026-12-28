@@ -3,10 +3,12 @@
   "deliveryNote": "Lieferschein",
   "kindRegards": "Mit freundlichen Grüßen",
   "exportPdf": "PDF exportieren",
+  "previewHidden": "Keine Vorschau: Das Fenster ist zu schmal. Für die Vorschau muss es mindestens {width} Pixel breit sein.",
   "sections": {
     "recipient": "Empfänger",
     "details": "Details",
-    "lineItems": "Positionen"
+    "lineItems": "Positionen",
+    "preview": "Vorschau"
   },
   "recipient": {
     "salutation": "Anrede",
