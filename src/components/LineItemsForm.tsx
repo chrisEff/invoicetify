@@ -121,6 +121,8 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 							</TableHead>
 							<TableBody>
 								{lineItems.map((item, index) => (
+									// Line items have no id, and the rows hold no state, so the position is a sufficient key
+									// eslint-disable-next-line @eslint-react/no-array-index-key
 									<TableRow key={index}>
 										<TableCell>{index + 1}</TableCell>
 										<TableCell>{item.title}</TableCell>

@@ -1,4 +1,4 @@
-import React, { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react'
+import React, { createContext, PropsWithChildren, use, useEffect, useState } from 'react'
 
 import { createTheme, CssBaseline, GlobalStyles, ThemeProvider as MaterialThemeProvider } from '@mui/material'
 
@@ -10,7 +10,7 @@ interface ThemeContextInterface {
 const ThemeContext = createContext<ThemeContextInterface | undefined>(undefined)
 
 export const useTheme = () => {
-	const context = useContext(ThemeContext)
+	const context = use(ThemeContext)
 	if (context === undefined) {
 		throw new Error('useTheme must be used within ThemeProvider')
 	}
@@ -78,7 +78,7 @@ export const ThemeProvider = ({ children }: PropsWithChildren) => {
 	})
 
 	return (
-		<ThemeContext.Provider value={{ darkMode, setDarkMode }}>
+		<ThemeContext value={{ darkMode, setDarkMode }}>
 			<GlobalStyles
 				styles={() => ({
 					body: {
@@ -93,6 +93,6 @@ export const ThemeProvider = ({ children }: PropsWithChildren) => {
 				<CssBaseline />
 				{children}
 			</MaterialThemeProvider>
-		</ThemeContext.Provider>
+		</ThemeContext>
 	)
 }

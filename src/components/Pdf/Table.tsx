@@ -94,6 +94,8 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 				)}
 			</View>
 			{lineItems.map((item, index) => (
+				// Line items have no id, and the rows hold no state, so the position is a sufficient key
+				// eslint-disable-next-line @eslint-react/no-array-index-key
 				<View key={index} style={index % 2 === 0 ? styles.tableRowOdd : styles.tableRow}>
 					<View style={styles.itemNo}>
 						<Text>{index + 1}</Text>
@@ -132,8 +134,8 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 							<Text>{formatCents(totalCents)} €</Text>
 						</View>
 					</View>
-					{vatLines.map((vatLine, index) => (
-						<View key={index} style={{ ...styles.tableRow }}>
+					{vatLines.map(vatLine => (
+						<View key={vatLine.percent} style={{ ...styles.tableRow }}>
 							<View style={styles.title}>
 								<Text> </Text>
 							</View>

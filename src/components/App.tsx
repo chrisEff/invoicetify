@@ -32,7 +32,7 @@ export const App = () => {
 
 	const [devMode, setDevMode] = useState<boolean>(false)
 	const [showSettings, setShowSettings] = useState<boolean>(false)
-	const [settings, _setSettings] = useState<Settings | null>(null)
+	const [settings, setSettings] = useState<Settings | null>(null)
 	const { images, reload: reloadImages } = useHeaderImages()
 	const showPreview = useMediaQuery(PREVIEW_MEDIA_QUERY)
 
@@ -55,8 +55,8 @@ export const App = () => {
 	})
 	const [lineItems, setLineItems] = useLocalStorage<Array<LineItem>>('lineItems', [])
 
-	const setSettings = (cb: ((existing: Settings) => Settings) | Settings) => {
-		_setSettings(existing => {
+	const updateSettings = (cb: ((existing: Settings) => Settings) | Settings) => {
+		setSettings(existing => {
 			if (typeof cb === 'function') {
 				return existing === null ? existing : cb(existing)
 			}
@@ -130,7 +130,9 @@ export const App = () => {
 
 	return (
 		<>
-			{showSettings && settings && <SettingsForm {...{ settings, setSettings }} setShowSettings={handleShowSettings} />}
+			{showSettings && settings && (
+				<SettingsForm {...{ settings }} setSettings={updateSettings} setShowSettings={handleShowSettings} />
+			)}
 			<Box sx={{ position: 'fixed', top: '10px', right: '10px' }}>
 				{devMode && (
 					<Tooltip title="Auto-fill with dummy data">

@@ -1,4 +1,4 @@
-import React, { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react'
+import React, { createContext, PropsWithChildren, use, useEffect, useState } from 'react'
 
 import translationsDE from '../locales/de.json'
 import translationsEN from '../locales/en.json'
@@ -12,7 +12,7 @@ export interface TranslationsContextInterface {
 export const TranslationsContext = createContext<TranslationsContextInterface | undefined>(undefined)
 
 export const useTranslations = () => {
-	const context = useContext(TranslationsContext)
+	const context = use(TranslationsContext)
 	if (context === undefined) {
 		throw new Error('useTranslations must be used within TranslationsProvider')
 	}
@@ -22,7 +22,7 @@ export const useTranslations = () => {
 
 export const TranslationsProvider = ({ children }: PropsWithChildren) => {
 	const [language, setLanguage] = useState('en')
-	const [translations, setTranslations] = useState(translationsEN)
+	const translations = language === 'de' ? translationsDE : translationsEN
 
 	useEffect(() => {
 		async function loadLanguage() {
@@ -32,13 +32,5 @@ export const TranslationsProvider = ({ children }: PropsWithChildren) => {
 		loadLanguage()
 	})
 
-	useEffect(() => {
-		setTranslations(language === 'de' ? translationsDE : translationsEN)
-	}, [language])
-
-	return (
-		<TranslationsContext.Provider value={{ language, setLanguage, translations }}>
-			{children}
-		</TranslationsContext.Provider>
-	)
+	return <TranslationsContext value={{ language, setLanguage, translations }}>{children}</TranslationsContext>
 }

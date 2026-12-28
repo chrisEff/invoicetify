@@ -25,7 +25,7 @@ export interface PdfData {
  */
 export const renderPdf = (data: PdfData, translations: TranslationsContextInterface): Promise<Blob> =>
 	pdf(
-		<TranslationsContext.Provider value={translations}>
+		<TranslationsContext value={translations}>
 			<Pdf {...data} />
-		</TranslationsContext.Provider>,
+		</TranslationsContext>,
 	).toBlob()

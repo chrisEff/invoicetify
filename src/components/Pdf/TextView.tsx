@@ -12,6 +12,8 @@ export const TextView = ({
 	emptyLinesBefore = 0,
 	emitEmptyLinesAfter = 0,
 }: PropsWithChildren<TextViewProps>) => {
+	// The empty lines are identical, so their position is the only possible key
+	/* eslint-disable @eslint-react/no-array-index-key */
 	return (
 		<View>
 			{emptyLinesBefore > 0 && Array.from({ length: emptyLinesBefore }).map((_, index) => <Text key={index}> </Text>)}
@@ -20,4 +22,5 @@ export const TextView = ({
 				Array.from({ length: emitEmptyLinesAfter }).map((_, index) => <Text key={index}> </Text>)}
 		</View>
 	)
+	/* eslint-enable @eslint-react/no-array-index-key */
 }

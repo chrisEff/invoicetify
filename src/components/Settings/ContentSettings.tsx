@@ -138,9 +138,11 @@ export const ContentSettings = ({ settings, setSettings }: ContentProps) => {
 					</>
 				)}
 				{settings.footer.map((item, index) => (
+					// Footer sections are plain strings and may repeat, so only the position identifies them
+					// eslint-disable-next-line @eslint-react/no-array-index-key
 					<Box key={index} sx={{ display: 'flex', flexDirection: 'column', padding: '10px' }}>
 						<Box sx={{ flexGrow: 1, whiteSpace: 'pre' }}>{item}</Box>
-						<Box key={index} sx={{ display: 'flex', gap: '5px' }}>
+						<Box sx={{ display: 'flex', gap: '5px' }}>
 							{index > 0 && (
 								<Tooltip title={i18n.settings.moveLeft}>
 									<Fab size="small" onClick={() => moveFooterSection(index, index - 1)}>

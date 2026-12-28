@@ -29,6 +29,8 @@ export const Footer = ({ settings }: FooterProps) => {
 	return (
 		<View style={styles.footer} fixed>
 			{settings.footer.map((item, index) => (
+				// Footer sections are plain strings and may repeat, so only the position identifies them
+				// eslint-disable-next-line @eslint-react/no-array-index-key
 				<View key={index} style={styles.footerSection}>
 					<Text>{item}</Text>
 				</View>
