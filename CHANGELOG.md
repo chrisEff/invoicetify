@@ -1,3 +1,13 @@
+# [1.0.0-alpha.11](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.10...v1.0.0-alpha.11) (2026-12-28)
+
+### Bug Fixes
+
+* show "-" instead of "NaN" for line items without VAT ([f333f04](https://github.com/chrisEff/invoicetify/commit/f333f04896325a2bbba06d6b59747708b9845c65))
+
+### Features
+
+* show recipient, details and line items in one view ([01a1a27](https://github.com/chrisEff/invoicetify/commit/01a1a275a4afda591f4c4c02b8e74763aa378fa0))
+
 # [1.0.0-alpha.10](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.9...v1.0.0-alpha.10) (2026-12-27)
 
 ### Bug Fixes
