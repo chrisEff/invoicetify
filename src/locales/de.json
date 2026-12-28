@@ -3,7 +3,7 @@
   "deliveryNote": "Lieferschein",
   "kindRegards": "Mit freundlichen Grüßen",
   "exportPdf": "PDF exportieren",
-  "tabs": {
+  "sections": {
     "recipient": "Empfänger",
     "details": "Details",
     "lineItems": "Positionen"

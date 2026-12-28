@@ -5,7 +5,7 @@ import {
 	PictureAsPdfOutlined as PictureAsPdfOutlinedIcon,
 	Settings as SettingsIcon,
 } from '@mui/icons-material'
-import { Box, Button, Paper, Tab, Tabs, Tooltip, Typography } from '@mui/material'
+import { Box, Button, Paper, Tooltip, Typography } from '@mui/material'
 import { PDFDownloadLink } from '@react-pdf/renderer'
 import { useLocalStorage } from '@uidotdev/usehooks'
 
@@ -24,7 +24,6 @@ export const App = () => {
 	const { translations: i18n } = useTranslations()
 
 	const [devMode, setDevMode] = useState<boolean>(false)
-	const [tab, setTab] = useState<string>('recipient')
 	const [showPdfButton, setShowPdfButton] = useState<boolean>(true)
 	const [showSettings, setShowSettings] = useState<boolean>(false)
 	const [settings, _setSettings] = useState<Settings | null>(null)
@@ -151,30 +150,37 @@ export const App = () => {
 					</Button>
 				</Tooltip>
 			</Box>
-			<Typography variant="h1" onClick={handleH1Click}>
+			<Typography variant="h1" onClick={handleH1Click} sx={{ mb: '2rem' }}>
 				{details.documentType === 'invoice' ? i18n.invoice : i18n.deliveryNote}
 			</Typography>
 
-			<Tabs value={tab} onChange={(e, value) => setTab(value)}>
-				<Tab label={i18n.tabs.recipient} value="recipient" />
-				<Tab label={i18n.tabs.details} value="details" />
-				<Tab label={i18n.tabs.lineItems} value="lineItems" />
-			</Tabs>
-			<main>
-				<Paper elevation={8}>
-					{(() => {
-						switch (tab) {
-							case 'details':
-								return <DetailsForm {...{ details, setDetails, devMode }} />
-							case 'lineItems':
-								return <LineItemsForm {...{ lineItems, setLineItems, devMode }} />
-							case 'recipient':
-							default:
-								return <RecipientForm {...{ recipient, setRecipient, devMode }} />
-						}
-					})()}
+			<Box
+				component="main"
+				sx={{
+					display: 'grid',
+					gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+					gap: '2rem',
+				}}
+			>
+				<Paper elevation={8} component="section">
+					<Typography variant="h5" component="h2" gutterBottom>
+						{i18n.sections.recipient}
+					</Typography>
+					<RecipientForm {...{ recipient, setRecipient, devMode }} />
 				</Paper>
-			</main>
+				<Paper elevation={8} component="section">
+					<Typography variant="h5" component="h2" gutterBottom>
+						{i18n.sections.details}
+					</Typography>
+					<DetailsForm {...{ details, setDetails, devMode }} />
+				</Paper>
+				<Paper elevation={8} component="section" sx={{ gridColumn: '1 / -1' }}>
+					<Typography variant="h5" component="h2" gutterBottom>
+						{i18n.sections.lineItems}
+					</Typography>
+					<LineItemsForm {...{ lineItems, setLineItems, devMode }} />
+				</Paper>
+			</Box>
 		</>
 	)
 }

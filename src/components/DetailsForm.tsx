@@ -53,7 +53,7 @@ export const DetailsForm = function ({ details, setDetails, devMode }: DetailsFo
 
 	return (
 		<Box sx={{ position: 'relative' }}>
-			<Box sx={{ position: 'absolute', top: '0px', right: '0px' }}>
+			<Box sx={{ position: 'absolute', top: '0px', right: '0px', zIndex: 1 }}>
 				{devMode && (
 					<Tooltip title="Auto-fill with dummy data">
 						<Button onClick={fillDummyData}>
@@ -62,7 +62,7 @@ export const DetailsForm = function ({ details, setDetails, devMode }: DetailsFo
 					</Tooltip>
 				)}
 			</Box>
-			<Box sx={{ display: 'flex', flexDirection: 'column', width: '500px', maxWidth: '50%' }}>
+			<Box sx={{ display: 'flex', flexDirection: 'column' }}>
 				<FormControl margin="dense">
 					<FormLabel>{i18n.details.documentType}</FormLabel>
 					<RadioGroup value={details.documentType} onChange={updateDocumentType}>

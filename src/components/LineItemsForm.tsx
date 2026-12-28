@@ -14,6 +14,8 @@ interface LineItemsFormProps {
 	devMode?: boolean
 }
 
+const numberColumnWidth = { xs: '7em', md: '10em' }
+
 export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: LineItemsFormProps) {
 	const { translations: i18n } = useTranslations()
 
@@ -73,7 +75,7 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 	return (
 		<>
 			<Box sx={{ display: 'flex', flexDirection: 'column', position: 'relative' }}>
-				<Box sx={{ position: 'absolute', top: '0px', right: '0px' }}>
+				<Box sx={{ position: 'absolute', top: '0px', right: '0px', zIndex: 1 }}>
 					{devMode && (
 						<Tooltip title="Auto-fill with dummy data">
 							<Button onClick={fillDummyData}>
@@ -88,57 +90,59 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 						dataComplete && addLineItem()
 					}}
 				>
-					<Table>
-						<TableHead>
-							<TableRow>
-								<TableCell>{i18n.lineItems.itemNo}</TableCell>
-								<TableCell>{i18n.lineItems.title}</TableCell>
-								<TableCell sx={{ width: '10em' }}>{i18n.lineItems.quantity}</TableCell>
-								<TableCell sx={{ width: '10em' }}>{i18n.lineItems.unitPrice}</TableCell>
-								<TableCell sx={{ width: '10em' }}>{i18n.lineItems.vat}</TableCell>
-								<TableCell sx={{ width: '10em' }}>{i18n.lineItems.amount}</TableCell>
-								<TableCell></TableCell>
-							</TableRow>
-						</TableHead>
-						<TableBody>
-							{lineItems.map((item, index) => (
-								<TableRow key={index}>
-									<TableCell>{index + 1}</TableCell>
-									<TableCell>{item.title}</TableCell>
-									<TableCell>{item.quantity}</TableCell>
-									<TableCell>{item.unitPrice.toFixed(2)}</TableCell>
-									<TableCell>{item.vat ?? '-'}</TableCell>
-									<TableCell>{formatCents(getLineItemCents(item))}</TableCell>
+					<Box sx={{ overflowX: 'auto' }}>
+						<Table>
+							<TableHead>
+								<TableRow>
+									<TableCell>{i18n.lineItems.itemNo}</TableCell>
+									<TableCell sx={{ minWidth: '10em' }}>{i18n.lineItems.title}</TableCell>
+									<TableCell sx={{ width: numberColumnWidth }}>{i18n.lineItems.quantity}</TableCell>
+									<TableCell sx={{ width: numberColumnWidth }}>{i18n.lineItems.unitPrice}</TableCell>
+									<TableCell sx={{ width: numberColumnWidth }}>{i18n.lineItems.vat}</TableCell>
+									<TableCell sx={{ width: numberColumnWidth }}>{i18n.lineItems.amount}</TableCell>
+									<TableCell></TableCell>
+								</TableRow>
+							</TableHead>
+							<TableBody>
+								{lineItems.map((item, index) => (
+									<TableRow key={index}>
+										<TableCell>{index + 1}</TableCell>
+										<TableCell>{item.title}</TableCell>
+										<TableCell>{item.quantity}</TableCell>
+										<TableCell>{item.unitPrice.toFixed(2)}</TableCell>
+										<TableCell>{item.vat ?? '-'}</TableCell>
+										<TableCell>{formatCents(getLineItemCents(item))}</TableCell>
+										<TableCell>
+											<Fab onClick={() => removeLineItem(index)} size="small">
+												<RemoveCircle />
+											</Fab>
+										</TableCell>
+									</TableRow>
+								))}
+								<TableRow>
+									<TableCell></TableCell>
 									<TableCell>
-										<Fab onClick={() => removeLineItem(index)} size="small">
-											<RemoveCircle />
+										<TextField sx={{ width: '100%' }} onChange={onInputChange} inputRef={titleRef} />
+									</TableCell>
+									<TableCell>
+										<TextField onChange={onInputChange} inputRef={quantityRef} type="number" />
+									</TableCell>
+									<TableCell>
+										<TextField onChange={onInputChange} inputRef={unitPriceRef} type="number" />
+									</TableCell>
+									<TableCell>
+										<TextField onChange={onInputChange} inputRef={vatRef} type="number" />
+									</TableCell>
+									<TableCell></TableCell>
+									<TableCell>
+										<Fab onClick={addLineItem} size="small" disabled={!dataComplete}>
+											<AddCircle />
 										</Fab>
 									</TableCell>
 								</TableRow>
-							))}
-							<TableRow>
-								<TableCell></TableCell>
-								<TableCell>
-									<TextField sx={{ width: '100%' }} onChange={onInputChange} inputRef={titleRef} />
-								</TableCell>
-								<TableCell>
-									<TextField onChange={onInputChange} inputRef={quantityRef} type="number" />
-								</TableCell>
-								<TableCell>
-									<TextField onChange={onInputChange} inputRef={unitPriceRef} type="number" />
-								</TableCell>
-								<TableCell>
-									<TextField onChange={onInputChange} inputRef={vatRef} type="number" />
-								</TableCell>
-								<TableCell></TableCell>
-								<TableCell>
-									<Fab onClick={addLineItem} size="small" disabled={!dataComplete}>
-										<AddCircle />
-									</Fab>
-								</TableCell>
-							</TableRow>
-						</TableBody>
-					</Table>
+							</TableBody>
+						</Table>
+					</Box>
 				</form>
 			</Box>
 		</>

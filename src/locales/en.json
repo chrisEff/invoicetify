@@ -3,7 +3,7 @@
   "deliveryNote": "Delivery Note",
   "kindRegards": "Kind regards",
   "exportPdf": "export PDF",
-  "tabs": {
+  "sections": {
     "recipient": "Recipient",
     "details": "Details",
     "lineItems": "Line Items"
