@@ -34,7 +34,7 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 			title: titleInput.value,
 			quantity: parseFloat(quantityInput.value),
 			unitPrice: parseFloat(unitPriceInput.value),
-			vat: parseFloat(vatInput.value),
+			vat: vatInput.value === '' ? null : parseFloat(vatInput.value),
 		}
 
 		setLineItems((existing: Array<LineItem>) => [...existing, newItem])

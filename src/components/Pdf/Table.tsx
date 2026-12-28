@@ -56,7 +56,7 @@ export const Table = ({ lineItems, showAmounts }: TableProps) => {
 
 	const vatClasses = lineItems //
 		.map(item => item.vat)
-		.filter(value => !!value)
+		.filter((value): value is number => !!value)
 		.filter((value, index, self) => self.indexOf(value) === index)
 
 	const vatLines = vatClasses //

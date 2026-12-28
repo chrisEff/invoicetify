@@ -25,7 +25,8 @@ export interface LineItem {
 	title: string
 	quantity: number
 	unitPrice: number
-	vat: number
+	/** VAT rate in percent, or null if none was entered */
+	vat: number | null
 }
 
 export type FontFamily = 'OpenSans' | 'Roboto' | 'RobotoMono' | 'RobotoSerif'
