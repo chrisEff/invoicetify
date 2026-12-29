@@ -33,12 +33,12 @@ export const Header = ({ images: { left: leftImage, right: rightImage } }: Heade
 		<View style={styles.letterhead}>
 			{leftImage && (
 				<View style={styles.logoContainerLeft}>
-					<Image src={'data:image/png;base64,' + leftImage} style={styles.logo} />
+					<Image src={leftImage} style={styles.logo} />
 				</View>
 			)}
 			{rightImage && (
 				<View style={styles.logoContainerRight}>
-					<Image src={'data:image/png;base64,' + rightImage} style={styles.logo} />
+					<Image src={rightImage} style={styles.logo} />
 				</View>
 			)}
 		</View>

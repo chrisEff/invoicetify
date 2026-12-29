@@ -63,7 +63,11 @@ const leftImgFolderPath = path.join(app.getPath('userData'), 'header-left.png')
 const rightImgFolderPath = path.join(app.getPath('userData'), 'header-right.png')
 
 const handleImageUpload = async targetPath => {
-	const result = await dialog.showOpenDialog({ properties: ['openFile'] })
+	// react-pdf can only draw PNG and JPEG images
+	const result = await dialog.showOpenDialog({
+		properties: ['openFile'],
+		filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg'] }],
+	})
 	if (result.canceled) return
 
 	fs.copyFile(result.filePaths[0], targetPath, err => {
@@ -71,10 +75,22 @@ const handleImageUpload = async targetPath => {
 	})
 }
 
+/**
+ * Returns the MIME type of a PNG or JPEG image, detected from its content, or null for
+ * any other format. The file name cannot be trusted: images are always stored as .png.
+ */
+const getImageMimeType = data => {
+	if (data.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'image/png'
+	if (data.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))) return 'image/jpeg'
+	return null
+}
+
+/** Returns the image as a data URI, or null if there is none or its format is not supported */
 const handleGetImage = path => {
 	try {
 		const imageData = fs.readFileSync(path)
-		return imageData.toString('base64')
+		const mimeType = getImageMimeType(imageData)
+		return mimeType && `data:${mimeType};base64,${imageData.toString('base64')}`
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	} catch (ignore) {
 		return null

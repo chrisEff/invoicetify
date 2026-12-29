@@ -74,11 +74,11 @@ export const ContentSettings = ({ settings, setSettings }: ContentProps) => {
 			<Box sx={{ display: 'flex' }}>
 				<Box sx={{ display: 'flex', flexDirection: 'column' }}>
 					<Button onClick={updateLeftImage}>{i18n.settings.chooseLeftImage}</Button>
-					{leftImage && <img src={`data:image/png;base64,${leftImage}`} style={{ height: '150px' }} />}
+					{leftImage && <img src={leftImage} style={{ height: '150px' }} />}
 				</Box>
 				<Box sx={{ display: 'flex', flexDirection: 'column' }}>
 					<Button onClick={updateRightImage}>{i18n.settings.chooseRightImage}</Button>
-					{rightImage && <img src={`data:image/png;base64,${rightImage}`} style={{ height: '150px' }} />}
+					{rightImage && <img src={rightImage} style={{ height: '150px' }} />}
 				</Box>
 			</Box>
 			<TextField

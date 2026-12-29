@@ -21,8 +21,8 @@ declare global {
 			storeSet: (key: string, value: StoreValue) => Promise<void>
 			uploadLeftImage: () => Promise<void>
 			uploadRightImage: () => Promise<void>
-			getLeftImage: () => Promise<string>
-			getRightImage: () => Promise<string>
+			getLeftImage: () => Promise<string | null>
+			getRightImage: () => Promise<string | null>
 		}
 	}
 }
