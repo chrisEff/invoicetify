@@ -206,14 +206,23 @@ export const App = () => {
 					<LineItemsForm {...{ lineItems, setLineItems, devMode }} />
 				</Paper>
 				{showPreview && pdfData && (
-					<Paper elevation={8} component="section" sx={{ gridColumn: 3, gridRow: '1 / 3' }}>
-						{/* Sticky, so the preview stays in view while scrolling through long lists of line items */}
-						<Box sx={{ position: 'sticky', top: '2rem' }}>
-							<Typography variant="h5" component="h2" gutterBottom>
-								{i18n.sections.preview}
-							</Typography>
-							<PdfPreview data={pdfData} />
-						</Box>
+					<Paper
+						elevation={8}
+						component="section"
+						sx={{
+							gridColumn: 3,
+							gridRow: '1 / 3',
+							// Only as tall as the PDF, not the rows it spans
+							alignSelf: 'start',
+							// Stays in view while scrolling through long lists of line items
+							position: 'sticky',
+							top: '2rem',
+						}}
+					>
+						<Typography variant="h5" component="h2" gutterBottom>
+							{i18n.sections.preview}
+						</Typography>
+						<PdfPreview data={pdfData} />
 					</Paper>
 				)}
 			</Box>
