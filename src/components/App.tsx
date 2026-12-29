@@ -97,9 +97,9 @@ export const App = () => {
 	}, [settings])
 
 	const fillDummyData = () => {
-		setRecipient(getRandomRecipient())
+		setRecipient(getRandomRecipient(translations.language))
 		setDetails(getRandomDetails(details.documentType))
-		setLineItems(getRandomItems())
+		setLineItems(getRandomItems(translations.language))
 	}
 
 	const handleH1Click = () => {

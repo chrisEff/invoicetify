@@ -1,8 +1,8 @@
-import { Salutation } from '../types'
+import { Recipient } from '../types'
 
-export const recipients = [
+const recipientsEN: Array<Recipient> = [
 	{
-		salutation: 'dearMr' as Salutation,
+		salutation: 'dearMr',
 		firstName: 'Clark',
 		lastName: 'Kent',
 		street: '321 Maple Street',
@@ -10,7 +10,7 @@ export const recipients = [
 		city: 'Smallville',
 	},
 	{
-		salutation: 'dearMs' as Salutation,
+		salutation: 'dearMs',
 		firstName: 'Lois',
 		lastName: 'Lane',
 		street: '76 Main Street',
@@ -18,7 +18,7 @@ export const recipients = [
 		city: 'Metropolis',
 	},
 	{
-		salutation: 'dearSirOrMadam' as Salutation,
+		salutation: 'dearSirOrMadam',
 		firstName: '',
 		lastName: 'LuthorCorp Ltd.',
 		street: '478 2nd Street',
@@ -27,6 +27,39 @@ export const recipients = [
 	},
 ]
 
-export const getRandomRecipient = () => {
-	return recipients[Math.floor(Math.random() * recipients.length)]
+const recipientsDE: Array<Recipient> = [
+	{
+		salutation: 'dearMr',
+		firstName: 'Max',
+		lastName: 'Mustermann',
+		street: 'Musterstraße 12',
+		zipcode: '12345',
+		city: 'Musterstadt',
+	},
+	{
+		salutation: 'dearMs',
+		firstName: 'Erika',
+		lastName: 'Mustermann',
+		street: 'Lindenallee 7',
+		zipcode: '54321',
+		city: 'Beispielhausen',
+	},
+	{
+		salutation: 'dearSirOrMadam',
+		firstName: '',
+		lastName: 'Musterfirma GmbH',
+		street: 'Industriestraße 48',
+		zipcode: '12345',
+		city: 'Musterstadt',
+	},
+]
+
+const recipientsByLanguage: Record<string, Array<Recipient>> = {
+	en: recipientsEN,
+	de: recipientsDE,
+}
+
+export const getRandomRecipient = (language: string): Recipient => {
+	const recipients = recipientsByLanguage[language] ?? recipientsEN
+	return { ...recipients[Math.floor(Math.random() * recipients.length)] }
 }

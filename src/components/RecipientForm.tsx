@@ -24,7 +24,7 @@ interface RecipientFormProps {
 }
 
 export const RecipientForm = function ({ recipient, setRecipient, devMode }: RecipientFormProps) {
-	const { translations: i18n } = useTranslations()
+	const { translations: i18n, language } = useTranslations()
 
 	const updateSalutation = (e: ChangeEvent<HTMLInputElement>) =>
 		setRecipient((existing: Recipient) => ({ ...existing, salutation: e.target.value as Salutation }))
@@ -40,7 +40,7 @@ export const RecipientForm = function ({ recipient, setRecipient, devMode }: Rec
 		setRecipient((existing: Recipient) => ({ ...existing, city: e.target.value }))
 
 	const fillDummyData = () => {
-		setRecipient(getRandomRecipient())
+		setRecipient(getRandomRecipient(language))
 	}
 
 	return (

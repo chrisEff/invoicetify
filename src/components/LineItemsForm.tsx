@@ -23,7 +23,7 @@ interface LineItemsFormProps {
 const numberColumnWidth = { xs: '7em', md: '10em' }
 
 export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: LineItemsFormProps) {
-	const { translations: i18n } = useTranslations()
+	const { translations: i18n, language } = useTranslations()
 
 	const [dataComplete, setDataComplete] = useState(false)
 	const titleRef = useRef<HTMLInputElement>(null)
@@ -85,7 +85,7 @@ export const LineItemsForm = function ({ lineItems, setLineItems, devMode }: Lin
 	}
 
 	const fillDummyData = () => {
-		setLineItems(getRandomItems())
+		setLineItems(getRandomItems(language))
 	}
 
 	return (
