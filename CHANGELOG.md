@@ -1,3 +1,16 @@
+# [1.0.0-alpha.12](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.11...v1.0.0-alpha.12) (2026-12-29)
+
+### Bug Fixes
+
+* **deps:** update vulnerable transitive dependencies ([3c163bb](https://github.com/chrisEff/invoicetify/commit/3c163bb763abb95048a8057497fc8564c533bc75))
+* show JPEG letterhead images in the preview and PDF ([b3091b4](https://github.com/chrisEff/invoicetify/commit/b3091b4dfb4f51aa8d01e5f89d5c0900116a3e27))
+* wait for the letterhead image copy before reloading it ([47c0c11](https://github.com/chrisEff/invoicetify/commit/47c0c11dfd6e696d7b08adcfd927b1b7f544225d))
+
+### Features
+
+* move line items up and down ([1335aba](https://github.com/chrisEff/invoicetify/commit/1335aba3ee3167edf0e37bdd8beefc4afb7502f5))
+* show a live preview of the invoice ([e6bc1b9](https://github.com/chrisEff/invoicetify/commit/e6bc1b9e9bc190967361e64ba841e1b3dbfd0e50)), references [diegomura/react-pdf#2978](https://github.com/diegomura/react-pdf/issues/2978)
+
 # [1.0.0-alpha.11](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.10...v1.0.0-alpha.11) (2026-12-28)
 
 ### Bug Fixes
