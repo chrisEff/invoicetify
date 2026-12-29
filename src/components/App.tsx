@@ -6,7 +6,7 @@ import {
 	Settings as SettingsIcon,
 	WarningAmber as WarningAmberIcon,
 } from '@mui/icons-material'
-import { Box, Button, Paper, Tooltip, Typography, useMediaQuery } from '@mui/material'
+import { Box, Button, Tooltip, Typography, useMediaQuery } from '@mui/material'
 import { useLocalStorage } from '@uidotdev/usehooks'
 
 import { useTranslations } from '../context/TranslationsContext'
@@ -20,6 +20,7 @@ import { DetailsForm } from './DetailsForm'
 import { LineItemsForm } from './LineItemsForm'
 import { PdfPreview } from './PdfPreview'
 import { RecipientForm } from './RecipientForm'
+import { Section } from './Section'
 import { SettingsModal as SettingsForm } from './Settings/SettingsModal'
 
 /** The preview needs a third column, so it is only shown (and rendered) on wide windows */
@@ -197,29 +198,19 @@ export const App = () => {
 						gap: '2rem',
 					}}
 				>
-					<Paper elevation={8} component="section">
-						<Typography variant="h5" component="h2" gutterBottom>
-							{i18n.sections.recipient}
-						</Typography>
+					<Section title={i18n.sections.recipient}>
 						<RecipientForm {...{ recipient, setRecipient, devMode }} />
-					</Paper>
-					<Paper elevation={8} component="section">
-						<Typography variant="h5" component="h2" gutterBottom>
-							{i18n.sections.details}
-						</Typography>
+					</Section>
+					<Section title={i18n.sections.details}>
 						<DetailsForm {...{ details, setDetails, devMode }} />
-					</Paper>
-					<Paper elevation={8} component="section" sx={{ gridColumn: '1 / -1' }}>
-						<Typography variant="h5" component="h2" gutterBottom>
-							{i18n.sections.lineItems}
-						</Typography>
+					</Section>
+					<Section title={i18n.sections.lineItems} sx={{ gridColumn: '1 / -1' }}>
 						<LineItemsForm {...{ lineItems, setLineItems, devMode }} />
-					</Paper>
+					</Section>
 				</Box>
 				{showPreview && pdfData && (
-					<Paper
-						elevation={8}
-						component="section"
+					<Section
+						title={i18n.sections.preview}
 						sx={{
 							gridColumn: 3,
 							// Only as tall as the PDF, not the forms next to it
@@ -229,11 +220,8 @@ export const App = () => {
 							top: '2rem',
 						}}
 					>
-						<Typography variant="h5" component="h2" gutterBottom>
-							{i18n.sections.preview}
-						</Typography>
 						<PdfPreview data={pdfData} />
-					</Paper>
+					</Section>
 				)}
 			</Box>
 		</>
