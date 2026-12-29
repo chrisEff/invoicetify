@@ -70,9 +70,8 @@ const handleImageUpload = async targetPath => {
 	})
 	if (result.canceled) return
 
-	fs.copyFile(result.filePaths[0], targetPath, err => {
-		if (err) throw err
-	})
+	// Wait for the copy, so that the renderer reads the new image once this resolves
+	await fs.promises.copyFile(result.filePaths[0], targetPath)
 }
 
 /**
