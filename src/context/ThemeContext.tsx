@@ -57,6 +57,16 @@ export const ThemeProvider = ({ children }: PropsWithChildren) => {
 			},
 		},
 		components: {
+			MuiTextField: {
+				defaultProps: {
+					size: 'small',
+				},
+			},
+			MuiFormControl: {
+				defaultProps: {
+					size: 'small',
+				},
+			},
 			MuiPaper: {
 				styleOverrides: {
 					root: {
