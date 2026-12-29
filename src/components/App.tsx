@@ -187,32 +187,42 @@ export const App = () => {
 					gap: '2rem',
 				}}
 			>
-				<Paper elevation={8} component="section">
-					<Typography variant="h5" component="h2" gutterBottom>
-						{i18n.sections.recipient}
-					</Typography>
-					<RecipientForm {...{ recipient, setRecipient, devMode }} />
-				</Paper>
-				<Paper elevation={8} component="section">
-					<Typography variant="h5" component="h2" gutterBottom>
-						{i18n.sections.details}
-					</Typography>
-					<DetailsForm {...{ details, setDetails, devMode }} />
-				</Paper>
-				<Paper elevation={8} component="section" sx={{ gridColumn: showPreview ? '1 / 3' : '1 / -1' }}>
-					<Typography variant="h5" component="h2" gutterBottom>
-						{i18n.sections.lineItems}
-					</Typography>
-					<LineItemsForm {...{ lineItems, setLineItems, devMode }} />
-				</Paper>
+				{/* Own rows, so the preview's height does not stretch them */}
+				<Box
+					sx={{
+						gridColumn: showPreview ? '1 / 3' : '1 / -1',
+						display: 'grid',
+						gridTemplateColumns: 'subgrid',
+						alignContent: 'start',
+						gap: '2rem',
+					}}
+				>
+					<Paper elevation={8} component="section">
+						<Typography variant="h5" component="h2" gutterBottom>
+							{i18n.sections.recipient}
+						</Typography>
+						<RecipientForm {...{ recipient, setRecipient, devMode }} />
+					</Paper>
+					<Paper elevation={8} component="section">
+						<Typography variant="h5" component="h2" gutterBottom>
+							{i18n.sections.details}
+						</Typography>
+						<DetailsForm {...{ details, setDetails, devMode }} />
+					</Paper>
+					<Paper elevation={8} component="section" sx={{ gridColumn: '1 / -1' }}>
+						<Typography variant="h5" component="h2" gutterBottom>
+							{i18n.sections.lineItems}
+						</Typography>
+						<LineItemsForm {...{ lineItems, setLineItems, devMode }} />
+					</Paper>
+				</Box>
 				{showPreview && pdfData && (
 					<Paper
 						elevation={8}
 						component="section"
 						sx={{
 							gridColumn: 3,
-							gridRow: '1 / 3',
-							// Only as tall as the PDF, not the rows it spans
+							// Only as tall as the PDF, not the forms next to it
 							alignSelf: 'start',
 							// Stays in view while scrolling through long lists of line items
 							position: 'sticky',
