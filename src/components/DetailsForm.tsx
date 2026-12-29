@@ -87,7 +87,7 @@ export const DetailsForm = function ({ details, setDetails, devMode }: DetailsFo
 						slotProps={{ inputLabel: { shrink: true } }}
 					/>
 				</FormControl>
-				<Box sx={{ display: 'flex', flexDirection: 'row' }}>
+				<Box sx={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
 					<TextField
 						label={i18n.details.servicePeriodStart}
 						value={details.servicePeriodStart}
