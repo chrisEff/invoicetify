@@ -6,6 +6,8 @@ Built with Electron, React, MUI and `@react-pdf/renderer`. Mostly created as a h
 
 ⚠️ **WARNING:** This project is in early alpha (`1.0.0-alpha.x`) and may not be fully functional. USE AT YOUR OWN RISK. No warranty for completeness or accuracy is provided. Please [report any issues](https://github.com/chrisEff/invoicetify/issues) you encounter.
 
+![Screenshot](docs/screenshot.png)
+
 ## Features
 
 * Create professional invoices in PDF format with a live preview
