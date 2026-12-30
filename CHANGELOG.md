@@ -1,3 +1,17 @@
+# [1.0.0-alpha.13](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.12...v1.0.0-alpha.13) (2026-12-30)
+
+### Bug Fixes
+
+* add a gap between the service period date fields ([3dfc31e](https://github.com/chrisEff/invoicetify/commit/3dfc31ee30f8e804eaf4c18580779b47eab2d04c))
+* make text inputs more compact ([fd906d7](https://github.com/chrisEff/invoicetify/commit/fd906d781c6d83c5471977b214e82695209c5a6f))
+* size the preview section to the PDF instead of the rows it spans ([ee1a46a](https://github.com/chrisEff/invoicetify/commit/ee1a46a42b9d7aade4d0f6cfbbb4e74b83cdf8cc))
+* size the recipient and details sections to their content ([1836b78](https://github.com/chrisEff/invoicetify/commit/1836b78fae6fe4a129ee0e531eda9bbdb6d67801))
+
+### Features
+
+* localize demo recipients and line items ([59a7e0a](https://github.com/chrisEff/invoicetify/commit/59a7e0a46007f312d7ff88adcea509b794d9107a))
+* show section titles in a notch of the section outline ([12e8852](https://github.com/chrisEff/invoicetify/commit/12e88520318f6b3a9cf8f98007a6daa04d04eeac))
+
 # [1.0.0-alpha.12](https://github.com/chrisEff/invoicetify/compare/v1.0.0-alpha.11...v1.0.0-alpha.12) (2026-12-29)
 
 ### Bug Fixes
